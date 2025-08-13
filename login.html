@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brew Haven - Login</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #6F4E37;
+      --secondary: #C4A484;
+      --light: #F5F5DC;
+      --dark: #3E2723;
+      --accent: #D2B48C;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background-color: var(--light);
+      color: var(--dark);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-image: url('https://images.unsplash.com/photo-1445116572660-236099ec97a0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2000&q=80');
+      background-size: cover;
+      background-position: center;
+      background-blend-mode: overlay;
+      background-color: rgba(245, 245, 220, 0.85);
+    }
+
+    .container {
+      position: relative;
+      width: 100%;
+      max-width: 900px;
+      margin: 20px;
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      display: flex;
+    }
+
+    .form-container {
+      width: 50%;
+      padding: 40px;
+      transition: all 0.6s ease-in-out;
+    }
+
+    .form-container.sign-up-container {
+      opacity: 0;
+      z-index: 1;
+      position: absolute;
+      right: 0;
+    }
+
+    .form-container.sign-in-container {
+      opacity: 1;
+      z-index: 2;
+    }
+
+    .container.active .sign-in-container {
+      transform: translateX(100%);
+      opacity: 0;
+    }
+
+    .container.active .sign-up-container {
+      transform: translateX(0);
+      opacity: 1;
+      z-index: 5;
+    }
+
+    .overlay-container {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: 50%;
+      height: 100%;
+      overflow: hidden;
+      transition: transform 0.6s ease-in-out;
+      z-index: 100;
+    }
+
+    .container.active .overlay-container {
+      transform: translateX(-100%);
+    }
+
+    .overlay {
+      background: linear-gradient(to right, var(--primary), var(--secondary));
+      background-repeat: no-repeat;
+      background-size: cover;
+      background-position: 0 0;
+      color: white;
+      position: relative;
+      left: -100%;
+      height: 100%;
+      width: 200%;
+      transform: translateX(0);
+      transition: transform 0.6s ease-in-out;
+    }
+
+    .container.active .overlay {
+      transform: translateX(50%);
+    }
+
+    .overlay-panel {
+      position: absolute;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      padding: 0 40px;
+      text-align: center;
+      top: 0;
+      height: 100%;
+      width: 50%;
+      transform: translateX(0);
+      transition: transform 0.6s ease-in-out;
+    }
+
+    .overlay-left {
+      transform: translateX(-20%);
+    }
+
+    .container.active .overlay-left {
+      transform: translateX(0);
+    }
+
+    .overlay-right {
+      right: 0;
+      transform: translateX(0);
+    }
+
+    .container.active .overlay-right {
+      transform: translateX(20%);
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      margin-bottom: 30px;
+    }
+
+    .logo i {
+      font-size: 2rem;
+      margin-right: 10px;
+      color: var(--primary);
+    }
+
+    .logo h2 {
+      font-size: 1.8rem;
+      color: var(--primary);
+    }
+
+    p {
+      font-size: 0.9rem;
+      margin-bottom: 30px;
+      color: #666;
+    }
+
+    .form-group {
+      position: relative;
+      margin-bottom: 25px;
+    }
+
+    .form-group i {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--secondary);
+    }
+
+    input {
+      width: 100%;
+      padding: 12px 15px 12px 45px;
+      border: 1px solid #ddd;
+      border-radius: 30px;
+      font-size: 0.9rem;
+      transition: all 0.3s;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 5px rgba(111, 78, 55, 0.3);
+    }
+
+    button {
+      background-color: var(--primary);
+      color: white;
+      border: none;
+      padding: 12px 30px;
+      border-radius: 30px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: all 0.3s;
+      width: 100%;
+      margin-top: 10px;
+    }
+
+    button:hover {
+      background-color: var(--dark);
+      transform: translateY(-2px);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    .ghost {
+      background-color: transparent;
+      border: 2px solid white;
+    }
+
+    .ghost:hover {
+      background-color: white;
+      color: var(--primary);
+    }
+
+    .social-container {
+      margin: 20px 0;
+    }
+
+    .social-container a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      margin: 0 5px;
+      color: white;
+      background-color: var(--primary);
+      text-decoration: none;
+      transition: all 0.3s;
+    }
+
+    .social-container a:hover {
+      background-color: var(--dark);
+      transform: translateY(-2px);
+    }
+
+    .forgot-password {
+      display: block;
+      text-align: center;
+      margin-top: 15px;
+      color: var(--secondary);
+      text-decoration: none;
+      font-size: 0.8rem;
+    }
+
+    .forgot-password:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        flex-direction: column;
+        height: auto;
+      }
+
+      .form-container {
+        width: 100%;
+        padding: 30px;
+      }
+
+      .form-container.sign-up-container {
+        position: relative;
+        top: 0;
+        transform: translateX(0);
+        opacity: 1;
+      }
+
+      .container.active .form-container.sign-in-container {
+        transform: translateX(0);
+        opacity: 0;
+        display: none;
+      }
+
+      .overlay-container {
+        position: relative;
+        left: 0;
+        width: 100%;
+        height: auto;
+        transform: none;
+      }
+
+      .overlay {
+        position: relative;
+        left: 0;
+        width: 100%;
+        height: 200px;
+        transform: none;
+        background: linear-gradient(var(--primary), var(--secondary));
+      }
+
+      .container.active .overlay {
+        transform: none;
+      }
+
+      .overlay-panel {
+        position: relative;
+        width: 100%;
+        height: 100px;
+        transform: none !important;
+      }
+
+      .overlay-left,
+      .overlay-right {
+        transform: none !important;
+        padding: 20px;
+      }
+
+      .container.active .overlay-left {
+        transform: translateY(-100%) !important;
+      }
+
+      .container.active .overlay-right {
+        transform: translateY(0) !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container" id="container">
+    <div class="form-container sign-up-container">
+      <form action="#">
+        <div class="logo">
+          <i class="fas fa-coffee"></i>
+          <h2>Bean & Brew</h2>
+        </div>
+        <h1>Create Account</h1>
+        <div class="social-container">
+          <a href="#" class="social"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social"><i class="fab fa-google-plus-g"></i></a>
+          <a href="#" class="social"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+        <span>or use your email for registration</span>
+        <div class="form-group">
+          <i class="fas fa-user"></i>
+          <input type="text" placeholder="Name" required />
+        </div>
+        <div class="form-group">
+          <i class="fas fa-envelope"></i>
+          <input type="email" placeholder="Email" required />
+        </div>
+        <div class="form-group">
+          <i class="fas fa-lock"></i>
+          <input type="password" placeholder="Password" required />
+        </div>
+        <button>Sign Up</button>
+      </form>
+    </div>
+    <div class="form-container sign-in-container">
+      <form action="#">
+        <div class="logo">
+          <i class="fas fa-coffee"></i>
+          <h2>Bean & Brew</h2>
+        </div>
+        <h1>Sign in</h1>
+        <div class="social-container">
+          <a href="#" class="social"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social"><i class="fab fa-google-plus-g"></i></a>
+          <a href="#" class="social"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+        <span>or use your account</span>
+        <div class="form-group">
+          <i class="fas fa-envelope"></i>
+          <input type="email" placeholder="Email" required />
+        </div>
+        <div class="form-group">
+          <i class="fas fa-lock"></i>
+          <input type="password" placeholder="Password" required />
+        </div>
+        <a href="#" class="forgot-password">Forgot your password?</a>
+        <button>Sign In</button>
+      </form>
+    </div>
+    <div class="overlay-container">
+      <div class="overlay">
+        <div class="overlay-panel overlay-left">
+          <h1>Welcome Back!</h1>
+          <p>To keep connected with us please login with your personal info</p>
+          <button class="ghost" id="signIn">Sign In</button>
+        </div>
+        <div class="overlay-panel overlay-right">
+          <h1>Hello, Friend!</h1>
+          <p>Enter your personal details and start your journey with us</p>
+          <button class="ghost" id="signUp">Sign Up</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+     const signUpButton = document.getElementById('signUp');
+    const signInButton = document.getElementById('signIn');
+    const container = document.getElementById('container');
+
+    signUpButton.addEventListener('click', () => {
+        container.classList.add('active');
+    });
+
+    signInButton.addEventListener('click', () => {
+        container.classList.remove('active');
+    });
+
+    // Form validation
+    const forms = document.querySelectorAll('form');
+    forms.forEach(form => {
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const inputs = form.querySelectorAll('input');
+            let isValid = true;
+            
+            inputs.forEach(input => {
+                if (!input.value.trim()) {
+                    input.style.borderColor = 'red';
+                    isValid = false;
+                } else {
+                    input.style.borderColor = '#ddd';
+                }
+            });
+
+            if (isValid) {
+                if (form.parentElement.classList.contains('sign-up-container')) {
+                    // Sign Up → just switch to sign in
+                    alert('Sign up successful! Please login.');
+                    container.classList.remove('active');
+                    form.reset();
+                } 
+                else if (form.parentElement.classList.contains('sign-in-container')) {
+                    // Sign In → go to home page
+                    alert('Login successful!');
+                    localStorage.setItem('isLoggedIn', 'true');
+                    window.location.href = 'index.html';
+                }
+            }
+        });
+    });
+  </script>
+</body>
+</html>

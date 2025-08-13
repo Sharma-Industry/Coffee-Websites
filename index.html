@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bean & Brew - Premium Coffee Experience</title>
+  <meta name="description"
+    content="Experience the finest coffee beans and expertly crafted beverages at Bean & Brew. Your neighborhood coffee destination.">
+
+  <!-- Google Fonts -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="responsive.css">
+</head>
+
+<body>
+  <!-- Navigation -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <div class="nav-logo">
+        <i class="fas fa-coffee"></i>
+        <span>Bean & Brew</span>
+      </div>
+      <ul class="nav-menu" id="nav-menu">
+        <li class="nav-item">
+          <a href="#home" class="nav-link">Home</a>
+        </li>
+        <li class="nav-item">
+          <a href="#About" class="nav-link">About</a>
+        </li>
+        <li class="nav-item">
+          <a href="#menu" class="nav-link">Menu</a>
+        </li>
+        <li class="nav-item">
+          <a href="#gallery" class="nav-link">Gallery</a>
+        </li>
+        <li class="nav-item">
+          <a href="#contact" class="nav-link">Contact</a>
+        </li>
+        <a href="login.html" class="nav-link" id="loginLogoutLink">Login</a>
+      </ul>
+      <div class="nav-toggle" id="mobile-menu">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <h1 class="hero-title">
+        <span class="hero-subtitle">Welcome to</span>
+        Bean & Brew
+      </h1>
+      <p class="hero-description">
+        Where every cup tells a story of passion, quality, and craftsmanship.
+        Experience the perfect blend of tradition and innovation.
+      </p>
+      <div class="hero-buttons">
+        <a href="#menu" class="btn btn-primary">Explore Menu</a>
+        <a href="#About" class="btn btn-secondary">Our Story</a>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <div class="scroll-indicator">
+        <i class="fas fa-chevron-down"></i>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="about" id="About">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">About Bean & Brew</h2>
+        <p class="section-subtitle">Crafting exceptional coffee experiences since day one</p>
+      </div>
+      <div class="about-content">
+        <div class="about-text">
+          <div class="about-item">
+            <div class="about-icon">
+              <i class="fas fa-seedling"></i>
+            </div>
+            <div class="about-info">
+              <h3>Premium Beans</h3>
+              <p>We source only the finest coffee beans from sustainable farms around the world, ensuring every cup
+                delivers exceptional quality and flavor.</p>
+            </div>
+          </div>
+          <div class="about-item">
+            <div class="about-icon">
+              <i class="fas fa-fire"></i>
+            </div>
+            <div class="about-info">
+              <h3>Expert Roasting</h3>
+              <p>Our master roasters carefully craft each batch to perfection, bringing out the unique characteristics
+                of every bean variety.</p>
+            </div>
+          </div>
+          <div class="about-item">
+            <div class="about-icon">
+              <i class="fas fa-heart"></i>
+            </div>
+            <div class="about-info">
+              <h3>Passionate Service</h3>
+              <p>Our skilled baristas are dedicated to creating not just great coffee, but memorable experiences for
+                every customer.</p>
+            </div>
+          </div>
+        </div>
+        <div class="about-image">
+          <img
+            src="https://pixabay.com/get/ge7b9728fbbebf00c29fc7647d515ed52d77ce52348576da1c1a98891e88c0c33682368d5692fdf7808864c0feeec25b2a5e028b2c465672d030809d5a61bf330_1280.jpg"
+            alt="Barista making coffee" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Menu Section -->
+  <section id="menu" class="menu">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Our Menu</h2>
+        <p class="section-subtitle">Discover our carefully curated selection of premium beverages</p>
+      </div>
+      <div class="menu-categories">
+        <button class="menu-filter active" data-filter="all">All</button>
+        <button class="menu-filter" data-filter="hot">Hot Drinks</button>
+        <button class="menu-filter" data-filter="cold">Cold Drinks</button>
+        <button class="menu-filter" data-filter="specialty">Specialty</button>
+      </div>
+      <div class="menu-grid">
+        <div class="menu-item" data-category="hot specialty">
+          <div class="menu-item-image">
+            <img
+              src="https://pixabay.com/get/g752133a35e65581391e1f43d65432cb2623d1b9a42407d59943d7f14e88b4a7dcec150364ee7393a2feaa6913081cc5fd0d98c01b5a6fdbdb528d72957d548ee_1280.jpg"
+              alt="Espresso" loading="lazy">
+          </div>
+          <div class="menu-item-content">
+            <h3 class="menu-item-title">Classic Espresso</h3>
+            <p class="menu-item-description">Rich and bold single shot of our signature blend</p>
+            <div class="menu-item-price">$3.50</div>
+          </div>
+        </div>
+        <div class="menu-item" data-category="hot">
+          <div class="menu-item-image">
+            <img
+              src="https://pixabay.com/get/ga2a1a18bbad4424583f68519d78387315120ddd724b14dadb03703e4e4b766b467e8b8682b88ebcd8e27d628727bb20cf7a05d375b98ff7f6d79e7bde25636af_1280.jpg"
+              alt="Cappuccino" loading="lazy">
+          </div>
+          <div class="menu-item-content">
+            <h3 class="menu-item-title">Cappuccino</h3>
+            <p class="menu-item-description">Perfect balance of espresso, steamed milk, and foam</p>
+            <div class="menu-item-price">$4.50</div>
+          </div>
+        </div>
+        <div class="menu-item" data-category="hot specialty">
+          <div class="menu-item-image">
+            <img
+              src="https://pixabay.com/get/gf7d289cedeeef9a62ce48ed3d7722680668fe7520886c8ffb2cc312c1196851b18dd60ec5798c9337a4b381898cf2faaabe8a2a004374452b3c0b698d1d859ca_1280.jpg"
+              alt="Latte" loading="lazy">
+          </div>
+          <div class="menu-item-content">
+            <h3 class="menu-item-title">Caffe Latte</h3>
+            <p class="menu-item-description">Smooth espresso with steamed milk and delicate foam art</p>
+            <div class="menu-item-price">$5.00</div>
+          </div>
+        </div>
+        <div class="menu-item" data-category="cold">
+          <div class="menu-item-image">
+            <img
+              src="https://pixabay.com/get/ga1da20267cdadb4f0815cab155513861cb5477b8af9e5d77f55222f9a89f03d2dc87f549b4ba0bf1d80113cb993269bfc2f2736d2f039f8ec0910ed0c6f70281_1280.jpg"
+              alt="Iced Coffee" loading="lazy">
+          </div>
+          <div class="menu-item-content">
+            <h3 class="menu-item-title">Iced Coffee</h3>
+            <p class="menu-item-description">Refreshing cold brew served over ice with your choice of milk</p>
+            <div class="menu-item-price">$4.00</div>
+          </div>
+        </div>
+        <div class="menu-item" data-category="cold specialty">
+          <div class="menu-item-image">
+            <img
+              src="https://pixabay.com/get/g1103b0b529201439dd3576839f04acf7f7fa69314766a1adf4d4e19d48eacaaa8475447f7e99c72beac6158d4b1ddb3f6183b190239cd2d63e2bac666388d1bb_1280.jpg"
+              alt="Frappuccino" loading="lazy">
+          </div>
+          <div class="menu-item-content">
+            <h3 class="menu-item-title">Signature Frappé</h3>
+            <p class="menu-item-description">Blended iced coffee with whipped cream and caramel drizzle</p>
+            <div class="menu-item-price">$6.00</div>
+          </div>
+        </div>
+        <div class="menu-item" data-category="hot">
+          <div class="menu-item-image">
+            <img
+              src="https://pixabay.com/get/g36df652805aaeddbc1dd46f366c8475edebe56c47c63a1bfa305fb5bf19cadeaa5caa5b4d9be6a066da678d4a3cc92846dec9195912f5bd53b7dd39de9c7e993_1280.jpg"
+              alt="Americano" loading="lazy">
+          </div>
+          <div class="menu-item-content">
+            <h3 class="menu-item-title">Americano</h3>
+            <p class="menu-item-description">Espresso shots diluted with hot water for a smooth finish</p>
+            <div class="menu-item-price">$3.75</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery Section -->
+  <section id="gallery" class="gallery">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Gallery</h2>
+        <p class="section-subtitle">Step inside our cozy coffee haven</p>
+      </div>
+      <div class="gallery-grid">
+        <div class="gallery-item">
+          <img
+            src="https://pixabay.com/get/g0baa0b9576022aeb73d3d03e184b70867a6e7a4daad6d73d9ba0d36172fa199879815274200bc55cf928ba110c0231fe340dfadedf6d7aa45e43bcd4329145e0_1280.jpg"
+            alt="Coffee shop interior" loading="lazy">
+          <div class="gallery-overlay">
+            <i class="fas fa-expand-alt"></i>
+          </div>
+        </div>
+        <div class="gallery-item">
+          <img
+            src="https://pixabay.com/get/gff8a32f14a670c804356d7ef02e362de62ff84af6032c3eeeec2ad2a7c43e2cb4870841ba9e58c830c68369f208ef70a6b874ef29f79fe601108572283cd5663_1280.jpg"
+            alt="Coffee shop atmosphere" loading="lazy">
+          <div class="gallery-overlay">
+            <i class="fas fa-expand-alt"></i>
+          </div>
+        </div>
+        <div class="gallery-item">
+          <img
+            src="https://pixabay.com/get/g80a83d645570aecbdcd84c5fd40354da994c6d811b03d3b9d034a3b2b96b81dd8e4bb2531f8dfe6f9810bcda0929669cc7933381250c684caa6f204f788ea6fc_1280.jpg"
+            alt="Coffee beans" loading="lazy">
+          <div class="gallery-overlay">
+            <i class="fas fa-expand-alt"></i>
+          </div>
+        </div>
+        <div class="gallery-item">
+          <img
+            src="https://pixabay.com/get/gb5bb5254e476a69fe9b9ad15ef564365a88c2a5e451b78fb459a62688888ec185d7373887f3e86dbfb1b86fb59a6b96f2d9284f7a77c4b13c8872de7b2b14d43_1280.jpg"
+            alt="Cozy seating area" loading="lazy">
+          <div class="gallery-overlay">
+            <i class="fas fa-expand-alt"></i>
+          </div>
+        </div>
+        <div class="gallery-item">
+          <img
+            src="https://pixabay.com/get/g2801857dae044b0f97fd4d78472ab59f248a946382711cfa4d64a432bbc27b7b420d24ef7519adc2cbf8351de589f853014e4c5e562aac721dfb8693bc2c5b27_1280.jpg"
+            alt="Barista at work" loading="lazy">
+          <div class="gallery-overlay">
+            <i class="fas fa-expand-alt"></i>
+          </div>
+        </div>
+        <div class="gallery-item">
+          <img
+            src="https://pixabay.com/get/gafb6062be12c465a48b7590018b2eeebeed3f7164c6a904b20ee29cd34db5de571328a1e8b7fbbf788a60b0ca3c0094a6fc0f579965357bdecba53041e27dc87_1280.jpg"
+            alt="Fresh coffee" loading="lazy">
+          <div class="gallery-overlay">
+            <i class="fas fa-expand-alt"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="contact">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Visit Us</h2>
+        <p class="section-subtitle">We'd love to serve you the perfect cup</p>
+      </div>
+      <div class="contact-content">
+        <div class="contact-info">
+          <div class="contact-item">
+            <div class="contact-icon">
+              <i class="fas fa-map-marker-alt"></i>
+            </div>
+            <div class="contact-details">
+              <h3>Location</h3>
+              <p>123 Coffee Street<br>Downtown District<br>Coffee City, CC 12345</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">
+              <i class="fas fa-phone"></i>
+            </div>
+            <div class="contact-details">
+              <h3>Phone</h3>
+              <p>(555) 123-BREW<br>(555) 123-2739</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">
+              <i class="fas fa-clock"></i>
+            </div>
+            <div class="contact-details">
+              <h3>Hours</h3>
+              <p>Mon - Fri: 6:00 AM - 8:00 PM<br>Sat - Sun: 7:00 AM - 9:00 PM</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">
+              <i class="fas fa-envelope"></i>
+            </div>
+            <div class="contact-details">
+              <h3>Email</h3>
+              <p>hello@beanandbrew.com<br>orders@beanandbrew.com</p>
+            </div>
+          </div>
+        </div>
+        <div class="contact-form-container">
+          <h3>Send us a message</h3>
+          <form id="contact-form" class="contact-form">
+            <div class="form-group">
+              <input type="text" id="name" name="name" placeholder="Your Name" required>
+              <span class="error-message" id="name-error"></span>
+            </div>
+            <div class="form-group">
+              <input type="email" id="email" name="email" placeholder="Your Email" required>
+              <span class="error-message" id="email-error"></span>
+            </div>
+            <div class="form-group">
+              <input type="text" id="subject" name="subject" placeholder="Subject" required>
+              <span class="error-message" id="subject-error"></span>
+            </div>
+            <div class="form-group">
+              <textarea id="message" name="message" placeholder="Your Message" rows="5" required></textarea>
+              <span class="error-message" id="message-error"></span>
+            </div>
+            <button type="submit" class="btn btn-primary">Send Message</button>
+            <div class="form-success" id="form-success">
+              Thank you! Your message has been sent successfully.
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <div class="footer-logo">
+            <i class="fas fa-coffee"></i>
+            <span>Bean & Brew</span>
+          </div>
+          <p>Crafting exceptional coffee experiences one cup at a time.</p>
+          <div class="social-links">
+            <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+        <div class="footer-section">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4>Contact Info</h4>
+          <div class="footer-contact">
+            <p><i class="fas fa-map-marker-alt"></i> 123 Coffee Street, Coffee City</p>
+            <p><i class="fas fa-phone"></i> (555) 123-BREW</p>
+            <p><i class="fas fa-envelope"></i> hello@beanandbrew.com</p>
+          </div>
+        </div>
+        <div class="footer-section">
+          <h4>Newsletter</h4>
+          <p>Stay updated with our latest offers and news.</p>
+          <form class="newsletter-form">
+            <input type="email" placeholder="Your email" required>
+            <button type="submit" class="btn btn-primary">Subscribe</button>
+          </form>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 Bean & Brew. All rights reserved. | Designed with ❤️ for coffee lovers</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal for Gallery -->
+  <div id="gallery-modal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <img id="modal-image" src="" alt="Gallery Image">
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
